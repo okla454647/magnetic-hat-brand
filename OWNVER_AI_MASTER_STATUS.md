@@ -275,6 +275,14 @@ node tests/release-checks.mjs
 
 - OAuth 選取的是含 OWNVER 的 Supabase 組織；Connector 回傳該組織下 2 個專案，因此同一授權範圍也可見另一個專案。授權畫面列示資料庫、Edge Functions、環境、專案為讀寫，秘密、組織、分析、儲存為讀取；本次未讀取秘密、未查顧客資料、未執行 SQL、未寫入/部署/改設定。帳戶/組織名稱及另一專案識別資訊不放入此公開文件。若只希望隔離 OWNVER，需由本人在 Supabase 組織或 OAuth 授權範圍處理最小權限；目前先保留現有組織授權以完成交接核驗。
 
+### 新接手 ZIP 與服務連線核對（2026-12-02）
+- 使用者提供的 `OWNVER_COMPLETE_CODEX_HANDOVER.zip` 已完整解壓並閱讀指定交接文件。ZIP 收據記錄來源 commit `3e987793115bca84b71b4c41db55515f7238d934)；Sites v83 `c712b6ab7d1d08c183616687d5fdfa9808af4a88` 僅保存未部署，折扣矩陣仍未套用正式後端。
+- GitHub Connector 已驗證為使用者指定的 GitHub 身分，對舊 `magnetic-hat-brand` 有 write；它仍是舊帽飾 repo，沒有把 OWNVER 程式推入。新帳號下的 private OWNVER repo 尚空，沒有上傳或 CI 結果。
+- Supabase Connector 可讀取 OWNVER 正式專案；正式資料庫 39 筆 migration history 與附件盤點完全一致，12 個 Edge Functions 的 ACTIVE 狀態與版本號也與盤點一致。**源碼未完全對齊**：附件缺少一個已部署函式來源，部分 Edge 源碼有差異；附件沒有 `supabase/migrations/` 版控目錄，不能將散落 SQL 當成可重播遷移。未做正式寫入或部署。
+- Supabase OAuth 授權範圍是整個組織，Connector 可見 2 個專案；另一個專案名稱不記錄。若只需 OWNVER，仍應確認最小權限方案。
+- Sites 尚無可用連接器或原始碼工作階段。OpenAI 官方說明只列同一 ChatGPT workspace 的 active member 可編輯/移轉 Site；獨立個人帳號跨 workspace 接管尚未驗證，不能宣稱已接手。Cloudflare、網域/DNS、Google Cloud、藍新/物流、PayPal 與 Resend 也沒有已授權管理連接器。
+- 初步文字憑證掃描未找到實際 Secret 值，但 ZIP 不含 Git 歷史，本次尚未完成二進位 EXIF/全部個資審查。執行環境沒有 `node`/`npm`，故未重跑 23 項測試及建置；附件測試報告是歷史結果。尚未修改來源程式、資料庫、正式網站或 DNS。
+
 ### 此次移轉尚未完成
 - 尚未完成最新 Sites/Git/Supabase migration 來源差異比對、服務所有權與管理權核驗、完整 DB/Auth/Storage/roles 備份回復演練、端到端付款/物流/通知驗收、正式替代託管部署及 DNS 切換驗收。
 - 不撤銷舊帳號、不取消舊訂閱、不切正式 DNS、不開營業開關，直到目前帳號完成必要服務授權和回滾驗收。
