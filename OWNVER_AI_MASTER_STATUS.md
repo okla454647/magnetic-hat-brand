@@ -247,6 +247,31 @@ node tests/release-checks.mjs
 
 缺少服務權限時持續完成可執行本機工作；真正需要本人登入/授權/真實交易集中列出，不把程式工作交回使用者。不要新增未要求功能或費用。每次工作結束更新本文件的版本表、F表、測試與待辦，記錄來源提交、正式部署版本、DB差異與下一步。
 
+## 權限接手更新（2026-12-02）
+
+### GitHub：目前帳號已取得寫入權
+- Repository：`okla454647/magnetic-hat-brand`，owner 為 `okla454647`。
+- 開發帳號：`ru8ru85519-hue` 已由 owner 邀請為 repository collaborator；使用者已接受邀請。
+- GitHub API 現在回報 collaborator permission 為 `write`，repo 權限 `push: true`。Codex GitHub connector 已可讀寫 repo；本次文件更新成功即作為實際寫入驗證。
+- 此 repo 仍是舊帽飾站程式加交接文件，不是完整飾品專案來源；不可把舊程式覆蓋為正式飾品站。文件變更可放在此 repo，但原始碼應先比對正確來源並決定安全的私人 repo 方案。
+
+### 原始交接檔案位置與接續方式
+- 在本機 Codex 工作檔案中找到 OWNVER 完整來源樹：`Documents/Codex/2026-12-02/handover-receipt-md-agents-md-control-2/work/handoff`，含前台、後台、Supabase SQL/Edge Functions、測試及交接文件。
+- 本次未在 `Documents/Codex` 找到名為 `OWNVER_COMPLETE_CODEX_HANDOVER.zip` 的 ZIP；先前記錄的 ZIP hash/乾淨建置結果是舊交接記錄，尚未由目前工作階段重驗。
+- 後續以此完整來源樹作為待核對程式來源；先查看其 HANDOVER_RECEIPT、CONTROL_TRANSFER、需求與版本狀態，確認它與交接文件所稱 3e987793 程式包一致，再在獨立 private repo 建立/同步前做 secrets、客戶資料及歷史掃描。不可將完整來源推入目前舊帽飾 repo，除非已確認目標和分支。
+- 本工作目錄的原始附件只有本次對話圖片；沒有收到可直接掛載的 ZIP 附件。上述本機交接樹是目前找到的原始程式來源。
+
+### 其他服務連線狀態
+- 本次工具盤點未發現已授權的 Supabase、Sites、Google Cloud、DNS、NewebPay/物流、PayPal 或郵件供應商管理連線；GitHub 權限不可推論為其他服務已接管。
+- ChatGPT plugin directory 搜尋到 Supabase 管理 plugin（可管理資料庫、Edge Functions、Auth 等），目前未安裝/未連線；Google Drive connector 在此工作區顯示由管理員停用。Sites 為 Codex/ChatGPT 服務內的項目，須由目前使用的帳號登入後驗證 ownver-brand 的編輯/保存/發布權。
+- 目前帳號須逐一以官方 OAuth/Apps 重新連線各服務。Supabase 先限必要專案權限；Google OAuth、DNS、付款商戶、物流與郵件各自核對角色和現行測試/正式環境。未授權時繼續做本機工作，未授權的服務維持待驗證。
+- ChatGPT/Codex 訂閱與使用額度屬於登入的 ChatGPT 帳號；若後續以 `ru8ru85519-hue` 開發，需由本人在該帳號完成方案訂閱及付款。
+
+### 此次移轉尚未完成
+- 尚未完成最新 Sites/Git/Supabase migration 來源差異比對、服務所有權與管理權核驗、完整 DB/Auth/Storage/roles 備份回復演練、端到端付款/物流/通知驗收、正式替代託管部署及 DNS 切換驗收。
+- 不撤銷舊帳號、不取消舊訂閱、不切正式 DNS、不開營業開關，直到目前帳號完成必要服務授權和回滾驗收。
+- 使用者要求之後每個開發階段/任何文件變更均同步更新本狀態文件；在確認部署或正式驗收前只能標記準備、已寫、已保存或待本人操作。
+
 ## 13. 後續更新紀錄格式
 
 |日期|來源commit／Sites版本／DB變更|完成ID|實際測試及環境|仍缺項目／下一步|
