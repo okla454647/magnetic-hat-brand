@@ -276,7 +276,7 @@ node tests/release-checks.mjs
 - OAuth 選取的是含 OWNVER 的 Supabase 組織；Connector 回傳該組織下 2 個專案，因此同一授權範圍也可見另一個專案。授權畫面列示資料庫、Edge Functions、環境、專案為讀寫，秘密、組織、分析、儲存為讀取；本次未讀取秘密、未查顧客資料、未執行 SQL、未寫入/部署/改設定。帳戶/組織名稱及另一專案識別資訊不放入此公開文件。若只希望隔離 OWNVER，需由本人在 Supabase 組織或 OAuth 授權範圍處理最小權限；目前先保留現有組織授權以完成交接核驗。
 
 ### 新接手 ZIP 與服務連線核對（2026-12-02）
-- 使用者提供的 `OWNVER_COMPLETE_CODEX_HANDOVER.zip` 已完整解壓並閱讀指定交接文件。ZIP 收據記錄來源 commit `3e987793115bca84b71b4c41db55515f7238d934)；Sites v83 `c712b6ab7d1d08c183616687d5fdfa9808af4a88` 僅保存未部署，折扣矩陣仍未套用正式後端。
+- 使用者提供的 `OWNVER_COMPLETE_CODEX_HANDOVER.zip` 已完整解壓並閱讀指定交接文件。ZIP 收據記錄來源 commit `3e987793115bca84b71b4c41db55515f7238d934`；Sites v83 `c712b6ab7d1d08c183616687d5fdfa9808af4a88` 僅保存未部署，折扣矩陣仍未套用正式後端。
 - GitHub Connector 已驗證為使用者指定的 GitHub 身分，對舊 `magnetic-hat-brand` 有 write；它仍是舊帽飾 repo，沒有把 OWNVER 程式推入。新帳號下的 private OWNVER repo 尚空，沒有上傳或 CI 結果。
 - Supabase Connector 可讀取 OWNVER 正式專案；正式資料庫 39 筆 migration history 與附件盤點完全一致，12 個 Edge Functions 的 ACTIVE 狀態與版本號也與盤點一致。**源碼未完全對齊**：附件缺少一個已部署函式來源，部分 Edge 源碼有差異；附件沒有 `supabase/migrations/` 版控目錄，不能將散落 SQL 當成可重播遷移。未做正式寫入或部署。
 - Supabase OAuth 授權範圍是整個組織，Connector 可見 2 個專案；另一個專案名稱不記錄。若只需 OWNVER，仍應確認最小權限方案。
