@@ -270,7 +270,7 @@ node tests/release-checks.mjs
 ### Supabase 工作階段查核（2026-12-02）
 - 透過目前已登入的 Supabase Dashboard 開啟並查看既有正式專案 `ylcqqffykeicqqdcrgvk`；當時儀表板顯示專案狀態 **Healthy**、Nano compute、Mumbai（ap-south-1）。
 - 儀表板顯示 GitHub repository **未連接**、沒有 branch、Last backup 顯示 **No backups**；最近 migration 名稱顯示為 `ownver_repeat_reward_effective_redemption_guard`。這只記錄 Dashboard 畫面狀態，未核對完整 migration 清單、備份內容或復原能力。
-- 本次只有登入後的唯讀畫面查核，沒有修改資料庫、設定、Secrets、備份或正式服務。此畫面登入可見不等於新 ChatGPT 帳號的 Supabase Connector 已連線；仍須於 `ru8ru85519-hue` 帳號以官方 Apps/OAuth 重新連線並確認專案存取。
+- 本次只有登入後的唯讀畫面查核，沒有修改資料庫、設定、Secrets、備份或正式服務。此畫面登入可見不等於新 ChatGPT 帳號的 Supabase Connector 已連線；已在目前 ChatGPT 工作階段提供 Supabase 官方連接器入口，等待使用者於 `ru8ru85519-hue` 帳號完成新增/登入/OAuth 授權，之後再核實能否看到本專案。現有 Dashboard 登入仍是 Supabase 網站工作階段，不能據此確認新 ChatGPT 帳號已接管。
 - 組織及帳戶識別資訊不記錄於此公開文件。需要本人進一步處理：確認可用備份策略與復原方式，並在確認適用的 repo 後再連接 GitHub；目前未啟用，以免誤把正式部署綁到錯誤程式庫。
 
 ### 此次移轉尚未完成
