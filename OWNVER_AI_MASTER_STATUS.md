@@ -267,6 +267,12 @@ node tests/release-checks.mjs
 - 目前帳號須逐一以官方 OAuth/Apps 重新連線各服務。Supabase 先限必要專案權限；Google OAuth、DNS、付款商戶、物流與郵件各自核對角色和現行測試/正式環境。未授權時繼續做本機工作，未授權的服務維持待驗證。
 - ChatGPT/Codex 訂閱與使用額度屬於登入的 ChatGPT 帳號；若後續以 `ru8ru85519-hue` 開發，需由本人在該帳號完成方案訂閱及付款。
 
+### Supabase 工作階段查核（2026-12-02）
+- 透過目前已登入的 Supabase Dashboard 開啟並查看既有正式專案 `ylcqqffykeicqqdcrgvk`；當時儀表板顯示專案狀態 **Healthy**、Nano compute、Mumbai（ap-south-1）。
+- 儀表板顯示 GitHub repository **未連接**、沒有 branch、Last backup 顯示 **No backups**；最近 migration 名稱顯示為 `ownver_repeat_reward_effective_redemption_guard`。這只記錄 Dashboard 畫面狀態，未核對完整 migration 清單、備份內容或復原能力。
+- 本次只有登入後的唯讀畫面查核，沒有修改資料庫、設定、Secrets、備份或正式服務。此畫面登入可見不等於新 ChatGPT 帳號的 Supabase Connector 已連線；仍須於 `ru8ru85519-hue` 帳號以官方 Apps/OAuth 重新連線並確認專案存取。
+- 組織及帳戶識別資訊不記錄於此公開文件。需要本人進一步處理：確認可用備份策略與復原方式，並在確認適用的 repo 後再連接 GitHub；目前未啟用，以免誤把正式部署綁到錯誤程式庫。
+
 ### 此次移轉尚未完成
 - 尚未完成最新 Sites/Git/Supabase migration 來源差異比對、服務所有權與管理權核驗、完整 DB/Auth/Storage/roles 備份回復演練、端到端付款/物流/通知驗收、正式替代託管部署及 DNS 切換驗收。
 - 不撤銷舊帳號、不取消舊訂閱、不切正式 DNS、不開營業開關，直到目前帳號完成必要服務授權和回滾驗收。
