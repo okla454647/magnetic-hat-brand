@@ -269,9 +269,11 @@ node tests/release-checks.mjs
 
 ### Supabase 工作階段查核（2026-12-02）
 - 透過目前已登入的 Supabase Dashboard 開啟並查看既有正式專案 `ylcqqffykeicqqdcrgvk`；當時儀表板顯示專案狀態 **Healthy**、Nano compute、Mumbai（ap-south-1）。
-- 儀表板顯示 GitHub repository **未連接**、沒有 branch、Last backup 顯示 **No backups**；最近 migration 名稱顯示為 `ownver_repeat_reward_effective_redemption_guard`。這只記錄 Dashboard 畫面狀態，未核對完整 migration 清單、備份內容或復原能力。
-- 本次只有登入後的唯讀畫面查核，沒有修改資料庫、設定、Secrets、備份或正式服務。此畫面登入可見不等於新 ChatGPT 帳號的 Supabase Connector 已連線；已在目前 ChatGPT 工作階段提供 Supabase 官方連接器入口，等待使用者於 `ru8ru85519-hue` 帳號完成新增/登入/OAuth 授權，之後再核實能否看到本專案。現有 Dashboard 登入仍是 Supabase 網站工作階段，不能據此確認新 ChatGPT 帳號已接管。
+- 儀表板顯示 GitHub repository **未連接**、沒有 branch、Last backup 顯示 **No backups**。尚未核對備份內容、保留政策或復原能力。
+- 2026-12-02 已在目前 ChatGPT 工作階段完成 Supabase OAuth，並以 Supabase Connector 唯讀驗收：可列出授權組織內 2 個專案，能讀取 OWNVER 專案 `ylcqqffykeicqqdcrgvk`，狀態 `ACTIVE_HEALTHY`，Postgres 17.11.0.003；可列出完整 39 筆 migrations，最新為 `20261201235525 ownver_repeat_reward_effective_redemption_guard`。這證明 Connector 已取得此專案的工具存取，不等於已測試任何寫入或正式變更。
 - 組織及帳戶識別資訊不記錄於此公開文件。需要本人進一步處理：確認可用備份策略與復原方式，並在確認適用的 repo 後再連接 GitHub；目前未啟用，以免誤把正式部署綁到錯誤程式庫。
+
+- OAuth 選取的是含 OWNVER 的 Supabase 組織；Connector 回傳該組織下 2 個專案，因此同一授權範圍也可見另一個專案。授權畫面列示資料庫、Edge Functions、環境、專案為讀寫，秘密、組織、分析、儲存為讀取；本次未讀取秘密、未查顧客資料、未執行 SQL、未寫入/部署/改設定。帳戶/組織名稱及另一專案識別資訊不放入此公開文件。若只希望隔離 OWNVER，需由本人在 Supabase 組織或 OAuth 授權範圍處理最小權限；目前先保留現有組織授權以完成交接核驗。
 
 ### 此次移轉尚未完成
 - 尚未完成最新 Sites/Git/Supabase migration 來源差異比對、服務所有權與管理權核驗、完整 DB/Auth/Storage/roles 備份回復演練、端到端付款/物流/通知驗收、正式替代託管部署及 DNS 切換驗收。
